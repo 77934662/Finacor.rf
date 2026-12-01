@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanCorp - Plataforma Integral de Salud Financiera Corporativa</title>
+    <style>
+        :root {
+            --primary-navy: #0F2C59;
+            --secondary-navy: #1B427E;
+            --accent-terracotta: #C85A17;
+            --accent-hover: #A64810;
+            --bg-cream: #F9F7F4;
+            --card-white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #128C7E;
+            --success: #16A34A;
+            --warning: #D97706;
+            --danger: #DC2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- PANTALLA DE LOGIN --- */
+        #login-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #163B70 60%, var(--accent-terracotta) 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .login-brand {
+            background: var(--bg-cream);
+            padding: 20px 35px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .login-form {
+            background-color: var(--card-white);
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 420px;
+            color: var(--text-dark);
+        }
+
+        .login-form h2 {
+            margin-bottom: 8px;
+            color: var(--primary-navy);
+            border: none;
+            padding: 0;
+        }
+
+        .login-form p.subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            margin: 6px 0 12px 0;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-terracotta);
+        }
+
+        .btn {
+            background-color: var(--primary-navy);
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s;
+            width: 100%;
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-navy);
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-terracotta);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.15);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-dark);
+        }
+
+        .demo-credentials {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #E2E8F0;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: left;
+        }
+
+        /* --- DASHBOARD PRINCIPAL --- */
+        #dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--card-white);
+            border-bottom: 3px solid var(--accent-terracotta);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-title span.finan { color: var(--primary-navy); }
+        .brand-title span.corp { color: var(--accent-terracotta); }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-badge {
+            background: #EFF6FF;
+            color: var(--primary-navy);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #BFDBFE;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 68px);
+        }
+
+        nav {
+            width: 260px;
+            background-color: var(--primary-navy);
+            color: white;
+            padding: 18px 0;
+            flex-shrink: 0;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            padding: 13px 22px;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav li:hover, nav li.active {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-left-color: var(--accent-terracotta);
+            font-weight: 600;
+        }
+
+        main {
+            flex: 1;
+            padding: 26px;
+            overflow-y: auto;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-navy);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-terracotta);
+            font-size: 23px;
+        }
+
+        .card {
+            background-color: var(--card-white);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(15, 44, 89, 0.06);
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid #E2E8F0;
+        }
+
+        /* --- MÉTRICAS --- */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(15, 44, 89, 0.15);
+        }
+
+        .metric-card.accent {
+            background: linear-gradient(135deg, var(--accent-terracotta) 0%, #E06D24 100%);
+        }
+
+        .metric-card h3 {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .metric-card p {
+            font-size: 13px;
+            opacity: 0.92;
+        }
+
+        /* --- MISIÓN Y VISIÓN --- */
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .mv-card {
+            background: var(--card-white);
+            border-radius: 12px;
+            padding: 24px;
+            border-top: 5px solid var(--primary-navy);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .mv-card.vision {
+            border-top-color: var(--accent-terracotta);
+        }
+
+        .mv-card h3 {
+            color: var(--primary-navy);
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        /* --- SERVICIOS Y PLANES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--card-white);
+            border-radius: 12px;
+            padding: 22px;
+            border: 1px solid #E2E8F0;
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(15, 44, 89, 0.1);
+            border-color: var(--accent-terracotta);
+        }
+
+        .service-icon { font-size: 32px; margin-bottom: 10px; }
+
+        .service-tag {
+            display: inline-block;
+            background: #FFF7ED;
+            color: var(--accent-terracotta);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* --- EQUIPO DE ESPECIALISTAS --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 22px;
+        }
+
+        .specialist-card {
+            background: var(--card-white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .specialist-header {
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));
+            color: white;
+            padding: 22px 20px;
+            text-align: center;
+        }
+
+        .specialist-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--accent-terracotta);
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.28);
+            overflow: hidden;
+        }
+        .specialist-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .specialist-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .specialist-role {
+            color: var(--accent-terracotta);
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .specialist-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 14px 0;
+        }
+
+        .skill-badge {
+            background: #F1F5F9;
+            color: var(--primary-navy);
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* --- TABLA DE EJEMPLO DE PLANILLA --- */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table.payroll-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: white;
+        }
+
+        table.payroll-table th {
+            background-color: var(--primary-navy);
+            color: white;
+            padding: 11px 10px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        table.payroll-table td {
+            padding: 10px;
+            border-bottom: 1px solid #E2E8F0;
+            white-space: nowrap;
+        }
+
+        table.payroll-table tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        table.payroll-table tr.total-row {
+            background-color: #FFF7ED;
+            font-weight: bold;
+            color: var(--primary-navy);
+            border-top: 2px solid var(--accent-terracotta);
+        }
+
+        /* --- CHAT IA Y WHATSAPP --- */
+        .ai-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 22px;
+        }
+
+        .chat-box {
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            height: 440px;
+            display: flex;
+            flex-direction: column;
+            background: #F8FAFC;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--primary-navy);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            background: rgba(255,255,255,0.15);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .dot-online {
+            width: 8px;
+            height: 8px;
+            background: #4ADE80;
+            border-radius: 50%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .msg {
+            padding: 12px 15px;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .msg.bot {
+            background: white;
+            border: 1px solid #E2E8F0;
+            align-self: flex-start;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .msg.user {
+            background: var(--primary-navy);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .quick-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 12px;
+            background: #EFF6FF;
+            border-top: 1px solid #DBEAFE;
+        }
+
+        .quick-btn {
+            background: white;
+            border: 1px solid #93C5FD;
+            color: var(--primary-navy);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .quick-btn:hover {
+            background: var(--primary-navy);
+            color: white;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #CBD5E1;
+            background: white;
+            padding: 10px;
+            gap: 8px;
+        }
+
+        .chat-input-area input { margin: 0; }
+
+        .wa-card-direct {
+            border: 1px solid #DCFCE7;
+            background: #F0FDF4;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* --- BOTÓN FLOTANTE WHATSAPP --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.05);
+            background: var(--whatsapp-dark);
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(15, 44, 89, 0.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 26px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 14px; right: 18px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .alert-item {
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-terracotta);
+            background: #FFF7ED;
+        }
+
+        .alert-item.info {
+            border-left-color: var(--primary-navy);
+            background: #EFF6FF;
+        }
+
+        @media (max-width: 920px) {
+            .ai-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            nav { width: 100%; padding: 0; }
+            nav ul { display: flex; overflow-x: auto; }
+            nav li { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; }
+            nav li.active { border-bottom-color: var(--accent-terracotta); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PANTALLA DE LOGIN ================= -->
+    <div id="login-container">
+        <div class="login-brand">
+            <svg width="230" height="85" viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="95" y="42" width="14" height="18" rx="2" fill="#C85A17"/>
+                <rect x="115" y="34" width="14" height="26" rx="2" fill="#C85A17"/>
+                <rect x="135" y="25" width="14" height="35" rx="2" fill="#C85A17"/>
+                <rect x="155" y="15" width="14" height="45" rx="2" fill="#C85A17"/>
+                <path d="M90 38 Q130 28 162 8" stroke="#0F2C59" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <polygon points="168,4 154,6 163,16" fill="#0F2C59"/>
+                <path d="M180 48 Q182 32 195 25 Q192 40 180 48 Z" fill="#C85A17"/>
+                <path d="M180 48 Q174 36 166 33 Q170 43 180 48 Z" fill="#C85A17"/>
+                <path d="M75 62 Q115 55 142 68 Q170 55 210 62 L202 74 Q168 65 142 78 Q116 65 82 74 Z" fill="#0F2C59"/>
+                <path d="M82 77 Q116 68 142 80 Q168 68 202 77" stroke="#C85A17" stroke-width="3" fill="none"/>
+                <text x="160" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="34">
+                    <tspan fill="#0F2C59">Finan</tspan><tspan fill="#C85A17">Corp</tspan>
+                </text>
+            </svg>
+            <p style="color: #0F2C59; font-weight: 600; font-size: 13px; margin-top: -5px;">Plataforma de Salud y Educación Financiera Corporativa</p>
+        </div>
+
+        <div class="login-form">
+            <h2>Iniciar Sesión</h2>
+            <p class="subtitle">Centro de Atención Híbrido — El Rama, RACCS</p>
+            <input type="text" id="username" placeholder="Usuario (ej. empresario)">
+            <input type="password" id="password" placeholder="Contraseña (ej. 123)">
+            <button class="btn btn-accent" onclick="login()">Ingresar a FinanCorp</button>
+            <p id="error" style="color: #DC2626; margin-top: 8px; font-size: 13px;"></p>
+
+            <div class="demo-credentials">
+                <strong>Accesos de demostración:</strong><br>
+                • <b>Empresario / Mipyme:</b> <code>empresario</code> / <code>123</code><br>
+                • <b>Especialista:</b> <code>especialista</code> / <code>123</code><br>
+                • <b>Administrador:</b> <code>admin</code> / <code>admin123</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DASHBOARD PRINCIPAL ================= -->
+    <div id="dashboard">
+        <header>
+            <div class="header-brand">
+                <svg width="42" height="36" viewBox="0 0 130 90" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="38" width="12" height="16" fill="#C85A17"/>
+                    <rect x="42" y="28" width="12" height="26" fill="#C85A17"/>
+                    <rect x="59" y="18" width="12" height="36" fill="#C85A17"/>
+                    <path d="M20 32 Q50 22 76 6" stroke="#0F2C59" stroke-width="4" fill="none"/>
+                    <path d="M10 58 Q45 50 65 64 Q85 50 120 58 L112 70 Q85 60 65 74 Q45 60 18 70 Z" fill="#0F2C59"/>
+                </svg>
+                <div>
+                    <div class="brand-title"><span class="finan">Finan</span><span class="corp">Corp</span></div>
+                    <small style="color: var(--text-muted); font-size: 11px;">Salud Financiera, Contabilidad y Tecnología — El Rama</small>
+                </div>
+            </div>
+            <div class="user-info">
+                <span class="user-badge" id="user-display">Usuario</span>
+                <button class="btn" onclick="logout()" style="width: auto; padding: 7px 14px; margin: 0;">Salir</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav>
+                <ul>
+                    <li class="active" onclick="showSection('inicio')">🏠 Inicio</li>
+                    <li onclick="showSection('nosotros')">🎯 Misión y Visión</li>
+                    <li onclick="showSection('servicios')">💼 Servicios y Planes</li>
+                    <li onclick="showSection('planillas')">📑 Ejemplos de Planilla</li>
+                    <li onclick="showSection('asistente-ia')">🤖 Asistente IA y WhatsApp</li>
+                    <li onclick="showSection('reservas')">📅 Reservar Cita</li>
+                    <li onclick="showSection('equipo')">👥 Equipo Especialista</li>
+                    <li onclick="showSection('herramientas')">🧮 Diagnóstico Financiero</li>
+                    <li id="menu-admin" style="display:none;" onclick="showSection('admin-panel')">⚙️ Administración</li>
+                </ul>
+            </nav>
+
+            <main>
+                <!-- 1. INICIO -->
+                <section id="inicio" class="active">
+                    <h2>Panel Principal — Salud Financiera Corporativa</h2>
+                    
+                    <div class="card" style="border-left: 5px solid var(--accent-terracotta);">
+                        <h3 style="color: var(--primary-navy); margin-bottom: 8px;">Ventanilla Única de Acompañamiento Híbrido (Presencial y Electrónico)</h3>
+                        <p>Bienvenido a <strong>FinanCorp</strong>. Apoyamos a los comerciantes, emprendedores y Mipymes de <strong>El Rama, RACCS</strong> en su gestión contable, tributaria (DGI), laboral (INSS/MITRAB) y digitalización financiera. Consulta nuestro asistente inteligente 24/7 o conéctate directo vía WhatsApp con nuestros especialistas.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                            <button class="btn btn-accent" style="width: auto;" onclick="showSection('asistente-ia')">🤖 Consultar al Asistente IA</button>
+                            <button class="btn" style="width: auto;" onclick="showSection('planillas')">📑 Ver Ejemplos de Planilla</button>
+                            <button class="btn btn-whatsapp" style="width: auto;" onclick="openModal('modal-wa')">💬 Escribir por WhatsApp</button>
+                        </div>
+                    </div>
+
+                    <div class="metrics">
+                        <div class="metric-card">
+                            <h3>152+</h3>
+                            <p>Mipymes Diagnosticadas en El Rama</p>
+                        </div>
+                        <div class="metric-card accent">
+                            <h3 id="metric-citas">0</h3>
+                            <p>Citas Agendadas en Línea</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>3</h3>
+                            <p>Especialistas en Línea (WhatsApp)</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="color: var(--primary-navy); margin-bottom: 12px;">📢 Avisos y Recordatorios Fiscales</h3>
+                        <div id="lista-alertas-inicio"></div>
+                    </div>
+                </section>
+
+                <!-- 2. MISIÓN Y VISIÓN -->
+                <section id="nosotros">
+                    <h2>Identidad Corporativa: Misión y Visión</h2>
+                    <div class="mv-grid">
+                        <div class="mv-card">
+                            <h3>🎯 Nuestra Misión</h3>
+                            <p>Proveer un servicio integral de atención presencial y electrónica que capacite, asesore y acompañe de forma directa a los dueños de negocios en El Rama, optimizando su gestión contable, tributaria, laboral y financiera para garantizar su estabilidad y crecimiento.</p>
+                        </div>
+                        <div class="mv-card vision">
+                            <h3>🔭 Nuestra Visión</h3>
+                            <p>Consolidar el centro de atención para el año 2028 como el referente regional en consultoría y educación financiera empresarial en la RACCS, reconocido por su cercanía con el comerciante y su impacto tangible en la formalización de la economía local.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="color: var(--primary-navy); margin-bottom: 10px;">🌟 Propuesta de Valor Híbrida</h3>
+                        <p>Combinamos la cercanía del acompañamiento presencial en El Rama con herramientas tecnológicas modernas (Inteligencia Artificial, plantillas automatizadas de planillas y atención directa por WhatsApp) para que ningún negocio cierre o pague multas por desconocimiento.</p>
+                    </div>
+                </section>
+
+                <!-- 3. SERVICIOS Y MEMBRESÍAS -->
+                <section id="servicios">
+                    <h2>Servicios Corporativos y Planes de Acompañamiento</h2>
+                    <div class="services-grid" id="services-container"></div>
+
+                    <h3 style="color: var(--primary-navy); margin: 25px 0 15px;">💳 Planes de Membresía Mensual Mipyme</h3>
+                    <div class="services-grid">
+                        <div class="service-card" style="border-top: 4px solid var(--primary-navy);">
+                            <div>
+                                <span class="service-tag">Plan Emprendedor</span>
+                                <h3>Cuota Fija DGI</h3>
+                                <p style="font-size: 22px; font-weight: 800; color: var(--primary-navy); margin: 8px 0;">C$ 800 <small style="font-size: 13px; font-weight: normal;">/ mes</small></p>
+                                <ul style="margin-left: 18px; font-size: 13px; color: var(--text-muted);">
+                                    <li>Control de ingresos y egresos básicos</li>
+                                    <li>Recordatorio y gestión de pago Cuota Fija</li>
+                                    <li>1 asesoría presencial o virtual al mes</li>
+                                    <li>Soporte por WhatsApp en horario laboral</li>
+                                </ul>
+                            </div>
+                            <button class="btn" style="margin-top: 15px;" onclick="contactarWhatsApp('Lic. Yorling Soraya Rivas', '50585612828', 'Hola Lic. Yorling, me interesa el Plan Emprendedor (Cuota Fija).')">Solicitar por WhatsApp</button>
+                        </div>
+
+                        <div class="service-card" style="border-top: 4px solid var(--accent-terracotta);">
+                            <div>
+                                <span class="service-tag">Plan Empresarial</span>
+                                <h3>Régimen General</h3>
+                                <p style="font-size: 22px; font-weight: 800; color: var(--accent-terracotta); margin: 8px 0;">C$ 2,200 <small style="font-size: 13px; font-weight: normal;">/ mes</small></p>
+                                <ul style="margin-left: 18px; font-size: 13px; color: var(--text-muted);">
+                                    <li>Declaraciones mensuales IVA, IR y Retenciones</li>
+                                    <li>Elaboración de planilla mensual e INSS</li>
+                                    <li>Estados financieros y arqueos de caja</li>
+                                    <li>Atención prioritaria presencial y en línea</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-accent" style="margin-top: 15px;" onclick="contactarWhatsApp('Lic. Francys del Carmen González', '50586437497', 'Hola Lic. Francys, me interesa el Plan Empresarial (Régimen General).')">Solicitar por WhatsApp</button>
+                        </div>
+
+                        <div class="service-card" style="border-top: 4px solid var(--primary-navy);">
+                            <div>
+                                <span class="service-tag">Plan Digital ERP</span>
+                                <h3>Sistematización Total</h3>
+                                <p style="font-size: 22px; font-weight: 800; color: var(--primary-navy); margin: 8px 0;">C$ 3,000 <small style="font-size: 13px; font-weight: normal;">/ mes</small></p>
+                                <ul style="margin-left: 18px; font-size: 13px; color: var(--text-muted);">
+                                    <li>Todo lo incluido en Régimen General</li>
+                                    <li>Implementación de sistema de inventario y ventas</li>
+                                    <li>Automatización de planillas y reportes gerenciales</li>
+                                    <li>Soporte técnico y contable continuo</li>
+                                </ul>
+                            </div>
+                            <button class="btn" style="margin-top: 15px;" onclick="contactarWhatsApp('Lic. Santos Irene López', '50577934662', 'Hola Lic. Santos, me interesa el Plan Digital ERP y Sistematización.')">Solicitar por WhatsApp</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. EJEMPLOS DE PLANILLA Y SIMULADOR -->
+                <section id="planillas">
+                    <h2>Ejemplos de Planilla de Pago (Nicaragua - INSS / IR / Prestaciones)</h2>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-navy); margin-bottom: 8px;">📑 Modelo Referencial de Nómina Mensual Mipyme</h3>
+                        <p style="font-size: 14px; color: var(--text-muted);">Ejemplo práctico basado en la legislación laboral vigente de Nicaragua: retención laboral INSS (<strong>7%</strong>), INSS Patronal (<strong>21.5%</strong> para empresas de menos de 50 trabajadores), INATEC (<strong>2%</strong>) y retención de IR laboral según tabla progresiva.</p>
+
+                        <div class="table-responsive">
+                            <table class="payroll-table">
+                                <thead>
+                                    <tr>
+                                        <th>Colaborador</th>
+                                        <th>Cargo</th>
+                                        <th>Salario Básico</th>
+                                        <th>Horas Extras / Comis.</th>
+                                        <th>Total Devengado</th>
+                                        <th>INSS Laboral (7%)</th>
+                                        <th>IR Laboral</th>
+                                        <th>Neto a Recibir</th>
+                                        <th>INSS Patronal (21.5%)</th>
+                                        <th>INATEC (2%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Carlos Mendoza</td>
+                                        <td>Administrador</td>
+                                        <td>C$ 14,000.00</td>
+                                        <td>C$ 1,000.00</td>
+                                        <td><strong>C$ 15,000.00</strong></td>
+                                        <td>C$ 1,050.00</td>
+                                        <td>C$ 772.50</td>
+                                        <td><strong style="color: var(--success);">C$ 13,177.50</strong></td>
+                                        <td>C$ 3,225.00</td>
+                                        <td>C$ 300.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>María Fernanda Ruiz</td>
+                                        <td>Cajera / Facturación</td>
+                                        <td>C$ 9,500.00</td>
+                                        <td>C$ 500.00</td>
+                                        <td><strong>C$ 10,000.00</strong></td>
+                                        <td>C$ 700.00</td>
+                                        <td>C$ 95.00</td>
+                                        <td><strong style="color: var(--success);">C$ 9,205.00</strong></td>
+                                        <td>C$ 2,150.00</td>
+                                        <td>C$ 200.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>José Antonio Mairena</td>
+                                        <td>Bodeguero / Despacho</td>
+                                        <td>C$ 8,200.00</td>
+                                        <td>C$ 300.00</td>
+                                        <td><strong>C$ 8,500.00</strong></td>
+                                        <td>C$ 595.00</td>
+                                        <td>C$ 0.00</td>
+                                        <td><strong style="color: var(--success);">C$ 7,905.00</strong></td>
+                                        <td>C$ 1,827.50</td>
+                                        <td>C$ 170.00</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td colspan="2">TOTALES PLANILLA MENSUAL</td>
+                                        <td>C$ 31,700.00</td>
+                                        <td>C$ 1,800.00</td>
+                                        <td>C$ 33,500.00</td>
+                                        <td>C$ 2,345.00</td>
+                                        <td>C$ 867.50</td>
+                                        <td>C$ 30,287.50</td>
+                                        <td>C$ 7,202.50</td>
+                                        <td>C$ 670.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <small style="display: block; margin-top: 10px; color: var(--text-muted);">* Nota: Adicionalmente, la empresa debe provisionar mensualmente el 8.33% para Aguinaldo (13.º mes) y 8.33% para Vacaciones.</small>
+                    </div>
+
+                    <!-- Simulador Rápido de Planilla Individual -->
+                    <div class="card">
+                        <h3 style="color: var(--primary-navy); margin-bottom: 10px;">🧮 Simulador Rápido de Cálculo de Salario Neto e INSS</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end;">
+                            <div>
+                                <label>Salario Mensual Bruto (C$):</label>
+                                <input type="number" id="sim-salario" placeholder="Ej. 12000" style="margin-bottom: 0;">
+                            </div>
+                            <div>
+                                <label>Ingresos Extras / Bonos (C$):</label>
+                                <input type="number" id="sim-extras" placeholder="Ej. 1500" style="margin-bottom: 0;">
+                            </div>
+                            <div>
+                                <button class="btn btn-accent" style="margin-top: 0;" onclick="simularPlanilla()">Calcular Deducciones</button>
+                            </div>
+                        </div>
+                        <div id="resultado-planilla" style="display:none; margin-top: 15px; background: #F8FAFC; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary-navy);"></div>
+
+                        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+                            <button class="btn btn-whatsapp" style="width: auto;" onclick="contactarWhatsApp('Lic. Francys del Carmen González', '50586437497', 'Hola Lic. Francys, necesito ayuda con el cálculo de la planilla e INSS de mi negocio.')">📲 Consultar Planilla con Lic. Francys</button>
+                            <button class="btn" style="width: auto;" onclick="contactarWhatsApp('Lic. Santos Irene López', '50577934662', 'Hola Lic. Santos, me gustaría adquirir una plantilla automatizada en Excel/Sistema para mi nómina.')">💻 Pedir Plantilla Automatizada al Lic. Santos</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. ASISTENTE IA Y CONEXIÓN WHATSAPP -->
+                <section id="asistente-ia">
+                    <h2>Asistente Virtual IA y Derivación Directa a WhatsApp</h2>
+                    
+                    <div class="ai-layout">
+                        <!-- Chat IA -->
+                        <div class="chat-box">
+                            <div class="chat-header">
+                                <div>
+                                    <strong>🤖 FinanBot IA — Consultor Virtual</strong><br>
+                                    <small style="opacity: 0.85;">Especializado en DGI, INSS, Planillas y Finanzas Mipyme</small>
+                                </div>
+                                <span class="ai-status"><span class="dot-online"></span> En línea</span>
+                            </div>
+
+                            <div class="chat-messages" id="ai-chat-messages">
+                                <div class="msg bot">
+                                    ¡Hola! Soy <strong>FinanBot IA</strong>, el asistente inteligente de <strong>FinanCorp</strong> en El Rama. 🤖💼<br><br>
+                                    Puedes preguntarme sobre:<br>
+                                    • Diferencias entre <b>Cuota Fija</b> y <b>Régimen General</b><br>
+                                    • Cálculo de <b>INSS laboral/patronal</b> y planillas<br>
+                                    • Cómo separar tus finanzas personales del negocio<br>
+                                    • O si prefieres atención humana, te conecto directo al <b>WhatsApp</b> de nuestros especialistas.
+                                </div>
+                            </div>
+
+                            <div class="quick-prompts">
+                                <button class="quick-btn" onclick="usarPreguntaRapida('¿Cómo se calcula el INSS e IR en una planilla?')">📊 Cálculo INSS e IR</button>
+                                <button class="quick-btn" onclick="usarPreguntaRapida('¿Qué diferencia hay entre Cuota Fija y Régimen General?')">🏛️ Cuota Fija vs General</button>
+                                <button class="quick-btn" onclick="usarPreguntaRapida('¿Cómo ordeno el flujo de caja de mi negocio?')">💰 Ordenar Flujo de Caja</button>
+                                <button class="quick-btn" onclick="usarPreguntaRapida('Quiero hablar con un especialista por WhatsApp')">📲 Hablar por WhatsApp</button>
+                            </div>
+
+                            <div class="chat-input-area">
+                                <input type="text" id="ai-user-input" placeholder="Escribe tu pregunta financiera, contable o laboral..." onkeypress="if(event.key==='Enter') enviarPreguntaIA()">
+                                <button class="btn btn-accent" style="width: auto; margin: 0;" onclick="enviarPreguntaIA()">Enviar</button>
+                            </div>
+                        </div>
+
+                        <!-- Directorio Directo WhatsApp de Especialistas -->
+                        <div class="card" style="margin-bottom: 0;">
+                            <h3 style="color: var(--primary-navy); margin-bottom: 10px;">📲 Contacto Directo por WhatsApp</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Selecciona al especialista según tu necesidad para enviarle un mensaje directo a su WhatsApp:</p>
+
+                            <div class="wa-card-direct">
+                                <strong style="color: var(--primary-navy);">Lic. Santos Irene López</strong><br>
+                                <small style="color: var(--accent-terracotta); font-weight: 700;">Ing. en Sistemas y Contador Público</small>
+                                <p style="font-size: 12px; margin: 4px 0 8px;">Sistemas contables, inventarios, automatización y finanzas corporativas.</p>
+                                <button class="btn btn-whatsapp" style="padding: 8px 12px; font-size: 13px;" onclick="contactarWhatsApp('Lic. Santos Irene López', '50577934662', 'Hola Lic. Santos Irene López, le escribo desde la plataforma FinanCorp para solicitar asesoría en sistemas y contabilidad.')">
+                                    💬 WhatsApp: +505 7793-4662
+                                </button>
+                            </div>
+
+                            <div class="wa-card-direct">
+                                <strong style="color: var(--primary-navy);">Lic. Yorling Soraya Rivas</strong><br>
+                                <small style="color: var(--accent-terracotta); font-weight: 700;">Licenciada en Contaduría Pública</small>
+                                <p style="font-size: 12px; margin: 4px 0 8px;">Declaraciones DGI (Cuota Fija y Régimen General) y presupuestos.</p>
+                                <button class="btn btn-whatsapp" style="padding: 8px 12px; font-size: 13px;" onclick="contactarWhatsApp('Lic. Yorling Soraya Rivas', '50585612828', 'Hola Lic. Yorling Soraya Rivas, le escribo desde la plataforma FinanCorp para consultar sobre trámites tributarios.')">
+                                    💬 WhatsApp: +505 8561-2828
+                                </button>
+                            </div>
+
+                            <div class="wa-card-direct" style="margin-bottom: 0;">
+                                <strong style="color: var(--primary-navy);">Lic. Francys del Carmen González</strong><br>
+                                <small style="color: var(--accent-terracotta); font-weight: 700;">Licenciada en Contaduría Pública</small>
+                                <p style="font-size: 12px; margin: 4px 0 8px;">Planillas de pago, trámites patronales INSS, MITRAB y auditoría.</p>
+                                <button class="btn btn-whatsapp" style="padding: 8px 12px; font-size: 13px;" onclick="contactarWhatsApp('Lic. Francys del Carmen González', '50586437497', 'Hola Lic. Francys del Carmen González, le escribo desde la plataforma FinanCorp para asesoría en planillas e INSS.')">
+                                    💬 WhatsApp: +505 8643-7497
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. RESERVA DE CITAS -->
+                <section id="reservas">
+                    <h2>Agendar Cita Presencial o Asesoría en Línea</h2>
+                    <div class="ai-layout">
+                        <div class="card">
+                            <h3 style="color: var(--primary-navy); margin-bottom: 12px;">📅 Formulario de Reserva</h3>
+                            <label>Nombre del Cliente o Negocio:</label>
+                            <input type="text" id="cita-cliente" placeholder="Ej. Comercial El Rama">
+
+                            <label>Régimen Fiscal:</label>
+                            <select id="cita-regimen">
+                                <option value="Cuota Fija">Régimen de Cuota Fija</option>
+                                <option value="Régimen General">Régimen General</option>
+                                <option value="Emprendimiento">Emprendimiento Nuevo</option>
+                            </select>
+
+                            <label>Modalidad:</label>
+                            <select id="cita-modalidad">
+                                <option value="Presencial (Oficina El Rama)">🏢 Presencial en Oficina El Rama</option>
+                                <option value="Virtual (Videollamada / WhatsApp)">💻 Asesoría Virtual en Línea</option>
+                            </select>
+
+                            <label>Especialista:</label>
+                            <select id="cita-especialista">
+                                <option value="Lic. Santos Irene López|50577934662">Lic. Santos Irene López (Sistemas y Contabilidad)</option>
+                                <option value="Lic. Yorling Soraya Rivas|50585612828">Lic. Yorling Soraya Rivas (Tributación DGI)</option>
+                                <option value="Lic. Francys del Carmen González|50586437497">Lic. Francys del Carmen González (Planillas e INSS)</option>
+                            </select>
+
+                            <label>Fecha y Hora:</label>
+                            <input type="datetime-local" id="cita-fecha">
+
+                            <label>Motivo de la consulta:</label>
+                            <textarea id="cita-motivo" rows="3" placeholder="Detalle brevemente su consulta..."></textarea>
+
+                            <button class="btn btn-accent" onclick="agendarCita(false)">Guardar Reserva en Sistema</button>
+                            <button class="btn btn-whatsapp" onclick="agendarCita(true)">📲 Agendar y Enviar Confirmación por WhatsApp</button>
+                        </div>
+
+                        <div class="card">
+                            <h3 style="color: var(--primary-navy); margin-bottom: 12px;">📋 Mis Citas Programadas</h3>
+                            <div id="lista-citas-usuario" style="color: var(--text-muted); font-size: 14px;">
+                                Aún no has agendado citas en esta sesión.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. EQUIPO DE ESPECIALISTAS -->
+                <section id="equipo">
+                    <h2>Nuestro Equipo de Especialistas</h2>
+                    <p style="margin-bottom: 20px; color: var(--text-muted);">Profesionales multidisciplinarios al servicio de las empresas de El Rama y la RACCS.</p>
+
+                    <div class="team-grid">
+                        <!-- Santos -->
+                        <div class="specialist-card">
+                            <div class="specialist-header">
+                                <div class="specialist-avatar"><img src="data:image/jpeg;base64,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" alt="Lic. Santos Irene López"></div>
+                                <h3>Lic. Santos Irene López</h3>
+                                <small>Ingeniero en Sistemas & Contador Público</small>
+                            </div>
+                            <div class="specialist-body">
+                                <div>
+                                    <div class="specialist-role">Especialista en Tecnología Financiera y Contabilidad</div>
+                                    <p style="font-size: 14px;">Combina la <strong>Ingeniería en Sistemas</strong> con la <strong>Contaduría Pública y Auditoría</strong>. Especializado en el diseño de plataformas digitales, control automatizado de inventarios, bases de datos empresariales y sistemas contables para Mipymes.</p>
+                                    <div class="specialist-skills">
+                                        <span class="skill-badge">Ing. en Sistemas</span>
+                                        <span class="skill-badge">Contabilidad</span>
+                                        <span class="skill-badge">Sistemas ERP</span>
+                                        <span class="skill-badge">Automatización</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-whatsapp" onclick="contactarWhatsApp('Lic. Santos Irene López', '50577934662', 'Hola Lic. Santos, quisiera una asesoría sobre contabilidad y sistemas para mi negocio.')">📲 WhatsApp: +505 7793-4662</button>
+                                    <button class="btn" onclick="preseleccionarCita('Lic. Santos Irene López|50577934662')">📅 Reservar Cita</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Yorling -->
+                        <div class="specialist-card">
+                            <div class="specialist-header">
+                                <div class="specialist-avatar"><img src="data:image/jpeg;base64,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" alt="Lic. Yorling Soraya Rivas"></div>
+                                <h3>Lic. Yorling Soraya Rivas</h3>
+                                <small>Licenciada en Contaduría Pública y Auditoría</small>
+                            </div>
+                            <div class="specialist-body">
+                                <div>
+                                    <div class="specialist-role">Especialista en Gestión Tributaria y Finanzas</div>
+                                    <p style="font-size: 14px;">Contadora Pública enfocada en el cumplimiento fiscal ante la <strong>DGI</strong>. Asesora directamente a comerciantes de <strong>Cuota Fija y Régimen General</strong> en declaraciones de impuestos, presupuestos y educación financiera empresarial.</p>
+                                    <div class="specialist-skills">
+                                        <span class="skill-badge">Contaduría Pública</span>
+                                        <span class="skill-badge">Tributación DGI</span>
+                                        <span class="skill-badge">Cuota Fija</span>
+                                        <span class="skill-badge">Flujo de Caja</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-whatsapp" onclick="contactarWhatsApp('Lic. Yorling Soraya Rivas', '50585612828', 'Hola Lic. Yorling, necesito asesoría contable y tributaria para mi negocio.')">📲 WhatsApp: +505 8561-2828</button>
+                                    <button class="btn" onclick="preseleccionarCita('Lic. Yorling Soraya Rivas|50585612828')">📅 Reservar Cita</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Francys -->
+                        <div class="specialist-card">
+                            <div class="specialist-header">
+                                <div class="specialist-avatar"><img src="data:image/jpeg;base64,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" alt="Lic. Francys del Carmen González"></div>
+                                <h3>Lic. Francys del Carmen González</h3>
+                                <small>Licenciada en Contaduría Pública y Auditoría</small>
+                            </div>
+                            <div class="specialist-body">
+                                <div>
+                                    <div class="specialist-role">Especialista en Auditoría, Nómina y Seguridad Social</div>
+                                    <p style="font-size: 14px;">Contadora Pública especializada en <strong>auditoría interna, cálculo de planillas y legislación laboral</strong>. Acompaña a las empresas en el cumplimiento ante el <strong>INSS</strong> y el <strong>MITRAB</strong>, asegurando orden administrativo y control interno.</p>
+                                    <div class="specialist-skills">
+                                        <span class="skill-badge">Contaduría Pública</span>
+                                        <span class="skill-badge">Planillas e INSS</span>
+                                        <span class="skill-badge">Auditoría Interna</span>
+                                        <span class="skill-badge">Derecho Laboral</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-whatsapp" onclick="contactarWhatsApp('Lic. Francys del Carmen González', '50586437497', 'Hola Lic. Francys, necesito asesoría sobre planillas, INSS o auditoría.')">📲 WhatsApp: +505 8643-7497</button>
+                                    <button class="btn" onclick="preseleccionarCita('Lic. Francys del Carmen González|50586437497')">📅 Reservar Cita</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. DIAGNÓSTICO FINANCIERO -->
+                <section id="herramientas">
+                    <h2>Calculadora de Salud Financiera Empresarial</h2>
+                    <div class="card" style="max-width: 650px;">
+                        <h3 style="color: var(--primary-navy); margin-bottom: 10px;">🧮 Evaluador de Rentabilidad y Liquidez</h3>
+                        <label>Ventas Totales del Mes (C$):</label>
+                        <input type="number" id="calc-ingresos" placeholder="Ej. 90000">
+                        <label>Costo de Mercancía / Insumos (C$):</label>
+                        <input type="number" id="calc-costos" placeholder="Ej. 50000">
+                        <label>Gastos Fijos (Alquiler, Luz, Planilla, Impuestos) (C$):</label>
+                        <input type="number" id="calc-gastos" placeholder="Ej. 22000">
+                        <button class="btn btn-accent" onclick="calcularSaludFinanciera()">Analizar Salud Financiera</button>
+                        <div id="resultado-diagnostico" style="display:none; margin-top: 15px; padding: 15px; border-radius: 8px;"></div>
+                    </div>
+                </section>
+
+                <!-- 9. PANEL DE ADMINISTRACIÓN -->
+                <section id="admin-panel">
+                    <h2>Administración de FinanCorp</h2>
+                    <div class="card">
+                        <h3>➕ Publicar Aviso Fiscal / Corporativo</h3>
+                        <input type="text" id="nueva-alerta-titulo" placeholder="Título del aviso">
+                        <textarea id="nueva-alerta-desc" rows="2" placeholder="Descripción..."></textarea>
+                        <button class="btn btn-accent" style="width: auto;" onclick="agregarAlerta()">Publicar</button>
+                    </div>
+                    <div class="card">
+                        <h3>📅 Citas Agendadas en el Sistema</h3>
+                        <div id="admin-lista-citas">No hay citas registradas.</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <button class="floating-wa" onclick="openModal('modal-wa')">
+        <span>💬</span> WhatsApp Especialistas
+    </button>
+
+    <!-- MODAL SELECCIÓN WHATSAPP -->
+    <div id="modal-wa" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal-wa')">&times;</span>
+            <h3 style="color: var(--primary-navy); margin-bottom: 8px;">📲 Contactar Especialista por WhatsApp</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Elige con qué miembro de nuestro equipo en El Rama deseas chatear directamente:</p>
+
+            <div class="wa-card-direct">
+                <strong>Lic. Santos Irene López</strong> (Ing. Sistemas & Contador)<br>
+                <button class="btn btn-whatsapp" style="margin-top: 8px;" onclick="contactarWhatsApp('Lic. Santos Irene López', '50577934662', 'Hola Lic. Santos, le escribo desde FinanCorp para solicitar asesoría.')">Enviar WhatsApp (+505 7793-4662)</button>
+            </div>
+
+            <div class="wa-card-direct">
+                <strong>Lic. Yorling Soraya Rivas</strong> (Contadora Pública)<br>
+                <button class="btn btn-whatsapp" style="margin-top: 8px;" onclick="contactarWhatsApp('Lic. Yorling Soraya Rivas', '50585612828', 'Hola Lic. Yorling, le escribo desde FinanCorp para solicitar asesoría.')">Enviar WhatsApp (+505 8561-2828)</button>
+            </div>
+
+            <div class="wa-card-direct" style="margin-bottom: 0;">
+                <strong>Lic. Francys del Carmen González</strong> (Contadora Pública)<br>
+                <button class="btn btn-whatsapp" style="margin-top: 8px;" onclick="contactarWhatsApp('Lic. Francys del Carmen González', '50586437497', 'Hola Lic. Francys, le escribo desde FinanCorp para solicitar asesoría.')">Enviar WhatsApp (+505 8643-7497)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATOS Y ESTADO ---
+        const users = [
+            { username: 'empresario', password: '123', role: 'empresario', name: 'Comerciante El Rama' },
+            { username: 'especialista', password: '123', role: 'especialista', name: 'Equipo FinanCorp' },
+            { username: 'admin', password: 'admin123', role: 'admin', name: 'Administrador' }
+        ];
+
+        let currentUser = null;
+        let citas = [];
+
+        const servicios = [
+            { icon: '🏛️', categoria: 'Tributación DGI', titulo: 'Asesoría Cuota Fija y Régimen General', descripcion: 'Declaraciones mensuales de IVA, IR, retenciones y trámites ante la DGI sin multas ni recargos.' },
+            { icon: '📑', categoria: 'Nómina e INSS', titulo: 'Elaboración de Planillas y Seguridad Social', descripcion: 'Cálculo de planillas, INSS laboral/patronal, INATEC, aguinaldo y liquidaciones según el Código del Trabajo.' },
+            { icon: '💰', categoria: 'Finanzas Mipyme', titulo: 'Control de Flujo de Caja y Presupuestos', descripcion: 'Capacitación práctica para separar las finanzas personales del dueño de las del negocio.' },
+            { icon: '💻', categoria: 'Sistemas y Datos', titulo: 'Sistematización Contable e Inventarios', descripcion: 'Implementación de herramientas digitales y control automatizado de inventarios y facturación.' }
+        ];
+
+        let alertas = [
+            { titulo: 'Recordatorio DGI — Régimen General', descripcion: 'Recuerda presentar tus declaraciones mensuales de IVA e IR dentro de los primeros 15 días del mes.', tipo: 'warning' },
+            { titulo: 'Atención Presencial y Virtual en El Rama', descripcion: 'Agenda tu diagnóstico financiero o consulta directamente al WhatsApp de nuestros especialistas.', tipo: 'info' }
+        ];
+
+        // --- LOGIN Y NAVEGACIÓN ---
+        function login() {
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value.trim();
+            const found = users.find(x => x.username === u && x.password === p);
+            if (found) {
+                currentUser = found;
+                document.getElementById('login-container').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                document.getElementById('user-display').textContent = `${found.name} (${found.role.toUpperCase()})`;
+                document.getElementById('menu-admin').style.display = (found.role === 'admin' || found.role === 'especialista') ? 'flex' : 'none';
+                renderServicios();
+                renderAlertas();
+            } else {
+                document.getElementById('error').textContent = 'Credenciales incorrectas. Usa: empresario / 123';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('login-container').style.display = 'flex';
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav li').forEach(li => li.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            const item = document.querySelector(`nav li[onclick="showSection('${id}')"]`);
+            if (item) item.classList.add('active');
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        // --- WHATSAPP DIRECTO ---
+        function contactarWhatsApp(nombreEspecialista, telefono, mensaje) {
+            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- RENDER SERVICIOS Y ALERTAS ---
+        function renderServicios() {
+            const container = document.getElementById('services-container');
+            container.innerHTML = servicios.map(s => `
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon">${s.icon}</div>
+                        <span class="service-tag">${s.categoria}</span>
+                        <h3 style="color: var(--primary-navy); margin-bottom: 8px;">${s.titulo}</h3>
+                        <p style="font-size: 14px; color: var(--text-muted);">${s.descripcion}</p>
+                    </div>
+                    <button class="btn" style="margin-top: 15px;" onclick="showSection('reservas')">Agendar Asesoría</button>
+                </div>
+            `).join('');
+        }
+
+        function renderAlertas() {
+            document.getElementById('lista-alertas-inicio').innerHTML = alertas.map(a => `
+                <div class="alert-item ${a.tipo}">
+                    <h4 style="color: var(--primary-navy);">${a.titulo}</h4>
+                    <p style="font-size: 14px;">${a.descripcion}</p>
+                </div>
+            `).join('');
+        }
+
+        function agregarAlerta() {
+            const t = document.getElementById('nueva-alerta-titulo').value.trim();
+            const d = document.getElementById('nueva-alerta-desc').value.trim();
+            if (!t || !d) return;
+            alertas.unshift({ titulo: t, descripcion: d, tipo: 'warning' });
+            renderAlertas();
+            document.getElementById('nueva-alerta-titulo').value = '';
+            document.getElementById('nueva-alerta-desc').value = '';
+            alert('Aviso publicado.');
+        }
+
+        // --- SIMULADOR DE PLANILLA ---
+        function simularPlanilla() {
+            const salario = parseFloat(document.getElementById('sim-salario').value) || 0;
+            const extras = parseFloat(document.getElementById('sim-extras').value) || 0;
+            const totalDevengado = salario + extras;
+
+            if (totalDevengado <= 0) {
+                alert('Ingresa un salario válido.');
+                return;
+            }
+
+            const inssLaboral = totalDevengado * 0.07;
+            const baseIRAnual = (totalDevengado - inssLaboral) * 12;
+            let irAnual = 0;
+
+            if (baseIRAnual > 500000) {
+                irAnual = (baseIRAnual - 500000) * 0.30 + 82500;
+            } else if (baseIRAnual > 350000) {
+                irAnual = (baseIRAnual - 350000) * 0.25 + 45000;
+            } else if (baseIRAnual > 200000) {
+                irAnual = (baseIRAnual - 200000) * 0.20 + 15000;
+            } else if (baseIRAnual > 100000) {
+                irAnual = (baseIRAnual - 100000) * 0.15;
+            }
+
+            const irMensual = irAnual / 12;
+            const netoRecibir = totalDevengado - inssLaboral - irMensual;
+            const inssPatronal = totalDevengado * 0.215;
+            const inatec = totalDevengado * 0.02;
+
+            const div = document.getElementById('resultado-planilla');
+            div.style.display = 'block';
+            div.innerHTML = `
+                <strong>Desglose de Planilla Mensual Estimada:</strong><br>
+                • Total Devengado: <b>C$ ${totalDevengado.toFixed(2)}</b><br>
+                • Deducción INSS Laboral (7%): <b>C$ ${inssLaboral.toFixed(2)}</b><br>
+                • Retención IR Laboral Estimada: <b>C$ ${irMensual.toFixed(2)}</b><br>
+                • <span style="color: var(--success); font-size: 16px;">Salario Neto a Pagar: <b>C$ ${netoRecibir.toFixed(2)}</b></span><br>
+                <hr style="margin: 8px 0; border: 0; border-top: 1px solid #CBD5E1;">
+                <small><b>Aportes Patronales:</b> INSS Patronal (21.5%): C$ ${inssPatronal.toFixed(2)} | INATEC (2%): C$ ${inatec.toFixed(2)}</small>
+            `;
+        }
+
+        // --- ASISTENTE INTELIGENTE IA ---
+        function usarPreguntaRapida(texto) {
+            document.getElementById('ai-user-input').value = texto;
+            enviarPreguntaIA();
+        }
+
+        function enviarPreguntaIA() {
+            const input = document.getElementById('ai-user-input');
+            const pregunta = input.value.trim();
+            if (!pregunta) return;
+
+            const chat = document.getElementById('ai-chat-messages');
+            const userDiv = document.createElement('div');
+            userDiv.className = 'msg user';
+            userDiv.textContent = pregunta;
+            chat.appendChild(userDiv);
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+
+            // Simular pensamiento de IA
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'msg bot';
+            typingDiv.innerHTML = '<em>FinanBot IA está analizando tu consulta...</em>';
+            chat.appendChild(typingDiv);
+            chat.scrollTop = chat.scrollHeight;
+
+            setTimeout(() => {
+                chat.removeChild(typingDiv);
+                const botDiv = document.createElement('div');
+                botDiv.className = 'msg bot';
+                const q = pregunta.toLowerCase();
+
+                let respuestaHTML = '';
+
+                if (q.includes('planilla') || q.includes('inss') || q.includes('salario') || q.includes('ir')) {
+                    respuestaHTML = `
+                        <strong>📊 Cálculo de Planilla e INSS (Nicaragua):</strong><br>
+                        1. <b>INSS Laboral:</b> Se deduce el <b>7%</b> del total devengado.<br>
+                        2. <b>IR Laboral:</b> Se calcula proyectando el salario neto de INSS a 12 meses (exento hasta C$ 100,000 anuales).<br>
+                        3. <b>Aporte Patronal:</b> 21.5% INSS (empresas &lt;50 empleados) + 2% INATEC.<br><br>
+                        ¿Deseas que nuestra especialista en nómina revise tu planilla?
+                        <button class="btn btn-whatsapp" style="margin-top:8px; padding:7px 12px; font-size:12px;" onclick="contactarWhatsApp('Lic. Francys del Carmen González', '50586437497', 'Hola Lic. Francys, consulté con el Asistente IA sobre planillas e INSS y necesito asesoría personalizada.')">📲 Consultar por WhatsApp con Lic. Francys</button>
+                    `;
+                } else if (q.includes('cuota fija') || q.includes('regimen') || q.includes('régimen') || q.includes('dgi') || q.includes('impuesto')) {
+                    respuestaHTML = `
+                        <strong>🏛️ Cuota Fija vs. Régimen General (DGI):</strong><br>
+                        • <b>Cuota Fija:</b> Para pequeños negocios cuyos ingresos mensuales no superan C$ 100,000 (C$ 1,200,000 anuales). Pagan una tarifa fija mensual simplificada.<br>
+                        • <b>Régimen General:</b> Obligatorio si superas ese techo o si eres persona jurídica; requiere contabilidad formal y declaración mensual de IVA (15%), IR y retenciones.<br><br>
+                        ¿Quieres verificar en qué régimen te conviene estar?
+                        <button class="btn btn-whatsapp" style="margin-top:8px; padding:7px 12px; font-size:12px;" onclick="contactarWhatsApp('Lic. Yorling Soraya Rivas', '50585612828', 'Hola Lic. Yorling, consulté con el Asistente IA sobre DGI (Cuota Fija / Régimen General) y deseo asesoría.')">📲 Consultar por WhatsApp con Lic. Yorling</button>
+                    `;
+                } else if (q.includes('sistema') || q.includes('inventario') || q.includes('software') || q.includes('flujo') || q.includes('caja')) {
+                    respuestaHTML = `
+                        <strong>💻 Control Financiero e Inventarios:</strong><br>
+                        Para evitar descapitalizar tu negocio, asigna un salario fijo como propietario, registra diariamente entradas y salidas en caja y lleva un kardex digital de productos.<br><br>
+                        Podemos implementar un sistema o plantilla automatizada para tu negocio:
+                        <button class="btn btn-whatsapp" style="margin-top:8px; padding:7px 12px; font-size:12px;" onclick="contactarWhatsApp('Lic. Santos Irene López', '50577934662', 'Hola Lic. Santos, consulté con el Asistente IA sobre control de caja e inventarios y me gustaría asesoría.')">📲 Consultar por WhatsApp con Lic. Santos</button>
+                    `;
+                } else {
+                    respuestaHTML = `
+                        He registrado tu consulta: <em>"${pregunta}"</em>.<br>
+                        Para brindarte una solución exacta y personalizada para tu negocio en El Rama, puedes comunicarte directamente con cualquiera de nuestros especialistas por WhatsApp:<br>
+                        <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px;">
+                            <button class="btn btn-whatsapp" style="padding:6px 10px; font-size:12px;" onclick="contactarWhatsApp('Lic. Santos Irene López', '50577934662', 'Hola Lic. Santos, tengo esta consulta desde FinanCorp: ${pregunta}')">📲 Lic. Santos (Sistemas/Contabilidad)</button>
+                            <button class="btn btn-whatsapp" style="padding:6px 10px; font-size:12px;" onclick="contactarWhatsApp('Lic. Yorling Soraya Rivas', '50585612828', 'Hola Lic. Yorling, tengo esta consulta desde FinanCorp: ${pregunta}')">📲 Lic. Yorling (Tributación DGI)</button>
+                            <button class="btn btn-whatsapp" style="padding:6px 10px; font-size:12px;" onclick="contactarWhatsApp('Lic. Francys del Carmen González', '50586437497', 'Hola Lic. Francys, tengo esta consulta desde FinanCorp: ${pregunta}')">📲 Lic. Francys (Planillas/Auditoría)</button>
+                        </div>
+                    `;
+                }
+
+                botDiv.innerHTML = respuestaHTML;
+                chat.appendChild(botDiv);
+                chat.scrollTop = chat.scrollHeight;
+            }, 650);
+        }
+
+        // --- RESERVA DE CITAS ---
+        function preseleccionarCita(valorSelect) {
+            showSection('reservas');
+            document.getElementById('cita-especialista').value = valorSelect;
+        }
+
+        function agendarCita(enviarWhatsApp) {
+            const cliente = document.getElementById('cita-cliente').value.trim();
+            const regimen = document.getElementById('cita-regimen').value;
+            const modalidad = document.getElementById('cita-modalidad').value;
+            const espRaw = document.getElementById('cita-especialista').value.split('|');
+            const espNombre = espRaw[0];
+            const espTel = espRaw[1];
+            const fecha = document.getElementById('cita-fecha').value;
+            const motivo = document.getElementById('cita-motivo').value.trim();
+
+            if (!cliente || !fecha || !motivo) {
+                alert('Por favor completa todos los campos de la cita.');
+                return;
+            }
+
+            const fechaFormateada = fecha.replace('T', ' ');
+            citas.unshift({ id: Date.now(), cliente, regimen, modalidad, espNombre, fecha: fechaFormateada, motivo });
+            renderCitas();
+
+            if (enviarWhatsApp) {
+                const msg = `Hola ${espNombre}, deseo confirmar mi reserva en FinanCorp:
+• Negocio/Cliente: ${cliente}
+• Régimen: ${regimen}
+• Modalidad: ${modalidad}
+• Fecha y Hora: ${fechaFormateada}
+• Motivo: ${motivo}`;
+                contactarWhatsApp(espNombre, espTel, msg);
+            } else {
+                alert('✅ Cita registrada correctamente en la plataforma.');
+            }
+        }
+
+        function renderCitas() {
+            document.getElementById('metric-citas').textContent = citas.length;
+            const html = citas.map(c => `
+                <div style="background:#F8FAFC; padding:12px; border-radius:8px; border-left:4px solid var(--accent-terracotta); margin-bottom:10px;">
+                    <strong>${c.fecha}</strong> — ${c.modalidad}<br>
+                    <span>Cliente: <b>${c.cliente}</b> (${c.regimen})</span><br>
+                    <span>Especialista: <b>${c.espNombre}</b></span><br>
+                    <small>Motivo: ${c.motivo}</small>
+                </div>
+            `).join('');
+            document.getElementById('lista-citas-usuario').innerHTML = html || 'Aún no has agendado citas en esta sesión.';
+            document.getElementById('admin-lista-citas').innerHTML = html || 'No hay citas registradas.';
+        }
+
+        // --- DIAGNÓSTICO FINANCIERO ---
+        function calcularSaludFinanciera() {
+            const ing = parseFloat(document.getElementById('calc-ingresos').value) || 0;
+            const cos = parseFloat(document.getElementById('calc-costos').value) || 0;
+            const gas = parseFloat(document.getElementById('calc-gastos').value) || 0;
+
+            if (ing <= 0) { alert('Ingresa ventas mensuales válidas.'); return; }
+
+            const neta = ing - cos - gas;
+            const margen = ((neta / ing) * 100).toFixed(1);
+            const res = document.getElementById('resultado-diagnostico');
+            res.style.display = 'block';
+
+            if (margen >= 20) {
+                res.style.background = '#F0FDF4';
+                res.style.color = '#166534';
+                res.innerHTML = `<strong>✅ Salud Financiera Óptima (Margen: ${margen}%)</strong><br>Utilidad Neta Mensual: <b>C$ ${neta.toLocaleString()}</b>. Tu negocio muestra buena rentabilidad.`;
+            } else if (margen > 0) {
+                res.style.background = '#FFFBEB';
+                res.style.color = '#92400E';
+                res.innerHTML = `<strong>⚠️ Margen Ajustado (${margen}%)</strong><br>Utilidad Neta: <b>C$ ${neta.toLocaleString()}</b>. Te sugerimos optimizar gastos operativos.`;
+            } else {
+                res.style.background = '#FEF2F2';
+                res.style.color = '#991B1B';
+                res.innerHTML = `<strong>🚨 Alerta de Pérdida (${margen}%)</strong><br>Déficit mensual: <b>C$ ${neta.toLocaleString()}</b>. Agenda una revisión urgente con nuestros especialistas.`;
+            }
+        }
+    </script>
+</body>
+</html>
